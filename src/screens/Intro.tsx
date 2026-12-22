@@ -5,12 +5,13 @@ import { useNavigate } from 'react-router';
 import { INTRO_SCENES } from '../../shared/content/intro';
 import { quoteById } from '../../shared/content/quotes';
 import { IntroArt } from '../components/IntroArt';
-import { Unbroken, useReducedMotion } from '../components/bits';
+import { Unbroken, usePageInFront, useReducedMotion } from '../components/bits';
 import { INTRO_SEEN } from '../session';
 
-export function Intro({ signedIn }: { signedIn: boolean }) {
+export function Intro({ signedIn, onPassed }: { signedIn: boolean; onPassed: () => void }) {
   const [i, setI] = useState(0);
   const reduced = useReducedMotion();
+  const inFront = usePageInFront();
   const navigate = useNavigate();
   const scene = INTRO_SCENES[i];
   const last = i === INTRO_SCENES.length - 1;
@@ -18,15 +19,18 @@ export function Intro({ signedIn }: { signedIn: boolean }) {
 
   const finish = () => {
     localStorage.setItem(INTRO_SEEN, '1');
+    onPassed();
     navigate(signedIn ? '/' : '/entrar', { replace: true });
   };
 
-  // Scenes follow one another by themselves, except for people who asked for less motion.
+  // Scenes follow one another by themselves, except for people who asked for less motion. With nobody
+  // looking they wait, and the scene starts again when the person is back.
+  const showing = `${scene.id}-${inFront}`;
   useEffect(() => {
-    if (reduced || last) return;
+    if (reduced || last || !inFront) return;
     const t = setTimeout(() => setI((x) => Math.min(x + 1, INTRO_SCENES.length - 1)), scene.seconds * 1000);
     return () => clearTimeout(t);
-  }, [i, reduced, last, scene.seconds]);
+  }, [i, reduced, last, inFront, scene.seconds]);
 
   return (
     <main className="intro">
@@ -34,7 +38,7 @@ export function Intro({ signedIn }: { signedIn: boolean }) {
         <ol className="intro-passos" aria-label={`Cena ${i + 1} de ${INTRO_SCENES.length}`}>
           {INTRO_SCENES.map((s, n) => (
             <li key={s.id} className={n < i ? 'feito' : n === i ? 'atual' : ''}>
-              <span style={n === i && !reduced && !last ? { animationDuration: `${s.seconds}s` } : undefined} />
+              <span key={n === i ? showing : undefined} style={n === i && !reduced && !last ? { animationDuration: `${s.seconds}s` } : undefined} />
             </li>
           ))}
         </ol>
@@ -46,10 +50,10 @@ export function Intro({ signedIn }: { signedIn: boolean }) {
       </div>
 
       <div className="intro-arte">
-        <IntroArt key={scene.id} id={scene.id} />
+        <IntroArt key={showing} id={scene.id} />
       </div>
 
-      <div className="intro-texto" key={scene.id} aria-live="polite">
+      <div className="intro-texto" key={showing} aria-live="polite">
         {quote ? (
           <figure className="citacao citacao--grande">
             <blockquote>

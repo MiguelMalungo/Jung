@@ -43,7 +43,9 @@ function isScreen(address) {
 
 async function openPage(request) {
   try {
-    const response = await fetch(request);
+    // Always asks whether the page changed. A static host lets a copy be reused for some minutes, and
+    // somebody coming back within them would still be shown the version before the latest one.
+    const response = await fetch(new Request(request, { cache: 'no-cache' }));
     if (LOCAL && response.ok && isScreen(request.url)) {
       // The newest copy of the app's page, for the day there is no connection.
       const copy = response.clone();

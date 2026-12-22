@@ -189,6 +189,18 @@ export function useReducedMotion(): boolean {
   return reduced;
 }
 
+/** Whether the page is in front of the person: not in a tab behind another, nor on a locked phone. */
+export function usePageInFront(): boolean {
+  const [inFront, setInFront] = useState(() => !document.hidden);
+  useEffect(() => {
+    const on = () => setInFront(!document.hidden);
+    on();
+    document.addEventListener('visibilitychange', on);
+    return () => document.removeEventListener('visibilitychange', on);
+  }, []);
+  return inFront;
+}
+
 const MONTHS = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 
 /** "21 de dezembro" from YYYY-MM-DD or an ISO instant. */

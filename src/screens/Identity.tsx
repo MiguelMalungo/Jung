@@ -2,6 +2,7 @@
 // Jung talks about the inner image of the Other (anima or animus).
 import { useMutation } from '@tanstack/react-query';
 import { useState } from 'react';
+import { Link } from 'react-router';
 import type { AttractedTo, Gender, MeResponse } from '../../shared/types';
 import { api, errorText } from '../api';
 import { Erro } from '../components/bits';
@@ -120,6 +121,11 @@ export function Identity() {
           ) : null}
           {example.isError ? <Erro>{errorText(example.error)}</Erro> : null}
         </section>
+      ) : null}
+      {starting ? (
+        <p className="quieto centro pequeno">
+          <Link to="/bem-vindo">Rever a introdução</Link>
+        </p>
       ) : null}
     </main>
   );

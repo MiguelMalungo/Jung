@@ -1,5 +1,6 @@
 // Routing. A person moves through the first-run steps in order (identity, birth data,
 // the twenty questions, the profile) and only then reaches the five tabs.
+import { useState } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router';
 import type { MeResponse } from '../shared/types';
 import { ApiFailure } from './api';
@@ -85,6 +86,8 @@ export function App() {
   const me = useMeQuery();
   // "Has seen the opening sequence" is read again on every navigation, because it changes while the app is open.
   useLocation();
+  // Whether it was watched or skipped since the app was opened, this time.
+  const [introPassed, setIntroPassed] = useState(false);
 
   const seenIntro = localStorage.getItem(INTRO_SEEN) === '1';
   // Where the app runs by itself in the browser there is no account to wait for, so a first
@@ -106,12 +109,13 @@ export function App() {
     );
   }
   const session = signedOut ? null : (me.data ?? null);
-  // Where there is no account screen, a person who has not started yet still begins with the opening sequence.
-  const startAtIntro = !!session && session.capabilities.noLogin && session.user.stage === 'identidade' && !seenIntro;
+  // Where there is no account screen, whoever has not started yet begins with the opening sequence, every
+  // time they open the app: skipping it once must not leave them with a bare form from then on.
+  const startAtIntro = !!session && session.capabilities.noLogin && session.user.stage === 'identidade' && !introPassed;
 
   return (
     <Routes>
-      <Route path="/bem-vindo" element={<Intro signedIn={!!session || introMeanwhile} />} />
+      <Route path="/bem-vindo" element={<Intro signedIn={!!session || introMeanwhile} onPassed={() => setIntroPassed(true)} />} />
       <Route path="/entrar" element={session || introMeanwhile ? <Navigate to="/" replace /> : <Auth />} />
       <Route
         path="*"
