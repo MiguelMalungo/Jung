@@ -1,0 +1,515 @@
+/* Illustrations: the lesson diagrams (Diagram.tsx) and the opening scenes (IntroArt.tsx).
+   Every class and keyframe here starts with "art-". Colours come from the app tokens.
+
+   How the scenes move: the SVG markup always describes the finished drawing. Each
+   animation only has a starting keyframe (where a part comes from) and runs back to that
+   finished state, so with animations switched off nothing is missing or half drawn. */
+
+.art-diagram,
+.art-intro {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- text inside the diagrams ---------- */
+
+.art-label {
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  fill: var(--papel);
+  stroke: none;
+}
+
+.art-label--quiet {
+  font-size: 11px;
+  font-weight: 400;
+  fill: var(--nevoa);
+}
+
+/* ---------- entrances (once, when a scene mounts) ---------- */
+
+/* A stroke drawn from its first point. The element carries pathLength="1". */
+@keyframes art-draw {
+  from {
+    stroke-dasharray: 1.02 2;
+    stroke-dashoffset: 1.06;
+  }
+  to {
+    stroke-dasharray: 1.02 2;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes art-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* A marker appearing in place. The element is drawn around its own origin. */
+@keyframes art-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+
+/* A part arriving from somewhere else: the offset, turn and size it starts with are
+   given on the element as --art-x, --art-y, --art-r and --art-s. */
+@keyframes art-from {
+  from {
+    transform: translate(var(--art-x, 0px), var(--art-y, 0px)) rotate(var(--art-r, 0deg)) scale(var(--art-s, 1));
+  }
+}
+
+@keyframes art-from-fade {
+  from {
+    opacity: 0;
+    transform: translate(var(--art-x, 0px), var(--art-y, 0px)) rotate(var(--art-r, 0deg)) scale(var(--art-s, 1));
+  }
+}
+
+.art-draw,
+.art-fade,
+.art-pop,
+.art-from,
+.art-from-fade {
+  animation-duration: 1s;
+  animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+  animation-fill-mode: backwards;
+}
+
+.art-draw {
+  animation-name: art-draw;
+}
+
+.art-fade {
+  animation-name: art-fade;
+}
+
+.art-pop {
+  animation-name: art-pop;
+}
+
+.art-from {
+  animation-name: art-from;
+}
+
+.art-from-fade {
+  animation-name: art-from-fade;
+}
+
+/* Slow start and slow arrival, for parts that travel together. */
+.art-ease-both {
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* ---------- scene: corte ---------- */
+
+/* The cut comes down bright and fast, then stays as a faint line. */
+@keyframes art-corte-raio {
+  0% {
+    stroke-dasharray: 1.02 2;
+    stroke-dashoffset: 1.06;
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.6);
+  }
+  20% {
+    stroke-dasharray: 1.02 2;
+    stroke-dashoffset: 0;
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  100% {
+    stroke-dasharray: 1.02 2;
+    stroke-dashoffset: 0;
+  }
+}
+
+.art-corte-raio {
+  animation: art-corte-raio 2.8s 0.3s backwards;
+}
+
+/* ---------- scene: procura ---------- */
+
+/* The half looked for outside: clear at first, then only a trace. */
+@keyframes art-procura-longe {
+  0% {
+    opacity: 0;
+  }
+  12%,
+  62% {
+    opacity: 1;
+  }
+}
+
+@keyframes art-procura-deriva {
+  0% {
+    transform: translate(16px, -10px) rotate(10deg);
+  }
+  50% {
+    transform: translate(-7px, 6px) rotate(-5deg);
+  }
+}
+
+/* The half that goes looking wanders before it settles. */
+@keyframes art-procura-vaguear {
+  0% {
+    transform: translate(-30px, 20px) rotate(-16deg);
+  }
+  38% {
+    transform: translate(-6px, -9px) rotate(7deg);
+  }
+  72% {
+    transform: translate(7px, 4px) rotate(-4deg);
+  }
+}
+
+.art-procura-longe {
+  animation: art-procura-longe 4.2s ease-in-out backwards;
+}
+
+.art-procura-deriva {
+  animation: art-procura-deriva 3s ease-in-out backwards;
+}
+
+.art-procura-vaguear {
+  animation: art-procura-vaguear 2.4s ease-in-out backwards;
+}
+
+/* ---------- scene: caminho ---------- */
+
+/* The shadow that reaches the inner orbit turns from graphite to gold. */
+@keyframes art-caminho-ouro {
+  from {
+    fill: var(--sombra);
+    stroke: var(--nevoa);
+  }
+}
+
+.art-caminho-ouro {
+  animation: art-caminho-ouro 0.9s ease-in-out 3.9s backwards;
+}
+
+/* The trail is drawn at the pace of the marker that leaves it. The marker turns at an even
+   rate while its orbit shrinks, so it covers more of the line early on than late. */
+.art-caminho-rasto {
+  animation-timing-function: cubic-bezier(0.65, 0.08, 0.28, 1);
+}
+
+/* ---------- slow loops (after the entrance, barely noticeable) ---------- */
+
+@keyframes art-breathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@keyframes art-breathe-soft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.72;
+  }
+}
+
+@keyframes art-sway {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(2.5deg);
+  }
+  75% {
+    transform: rotate(-2.5deg);
+  }
+}
+
+@keyframes art-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes art-swell {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+@keyframes art-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  38% {
+    opacity: 0.8;
+  }
+  47% {
+    opacity: 0.94;
+  }
+  62% {
+    opacity: 0.72;
+  }
+}
+
+@keyframes art-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes art-turn-back {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.art-loop-breathe {
+  animation: art-breathe 7s ease-in-out 5.2s infinite;
+}
+
+.art-loop-breathe--soft {
+  animation-name: art-breathe-soft;
+  animation-duration: 8s;
+}
+
+.art-loop-sway {
+  animation: art-sway 16s ease-in-out 4.6s infinite;
+}
+
+.art-loop-float {
+  animation: art-float 9s ease-in-out 3.6s infinite;
+}
+
+.art-loop-float--b {
+  animation-delay: 5.8s;
+}
+
+.art-loop-swell {
+  animation: art-swell 9s ease-in-out 4.4s infinite;
+}
+
+.art-loop-flicker {
+  animation: art-flicker 5s ease-in-out 4.6s infinite;
+}
+
+.art-loop-turn {
+  animation: art-turn 240s linear 2.5s infinite;
+}
+
+/* A marker going round an oval: the outer group turns, the inner one turns back by the
+   same amount so that the marker itself stays upright. Both must share the timing. */
+.art-loop-orbit {
+  animation: art-turn 48s linear infinite;
+}
+
+.art-loop-orbit--back {
+  animation-name: art-turn-back;
+}
+
+/* ---------- less motion ---------- */
+
+/* ---------- the image of the day, drawn live ---------- */
+
+.md {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.md-rosacea,
+.md-ceu {
+  transform-origin: 512px 512px;
+}
+
+.md-self,
+.md-marca {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Afterwards only two things move: the braid turns, about one turn in four minutes
+   (in small steps, so the phone is not kept busy), and the light at the centre breathes. */
+.md-rosacea {
+  animation: md-deriva 240s steps(2400) infinite;
+}
+
+.md-brilho {
+  animation: md-respirar 9s ease-in-out infinite;
+}
+
+.md--longe .md-rosacea,
+.md--longe .md-brilho {
+  animation-play-state: paused;
+}
+
+/* The first time the ritual is opened the image draws itself, from the centre outwards. */
+.ritual--revelar .md-fundo {
+  animation: md-surgir 1.2s ease both;
+}
+
+.ritual--revelar .md-brilho {
+  animation:
+    md-surgir 1.8s ease 0.1s both,
+    md-respirar 9s ease-in-out 1.9s infinite;
+}
+
+.ritual--revelar .md-self {
+  animation: md-nascer 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.25) 0.1s both;
+}
+
+.ritual--revelar .md-self-anel {
+  animation: md-surgir 0.9s ease 0.35s both;
+}
+
+.ritual--revelar .md-orbita--dentro,
+.ritual--revelar .md-orbita--meio,
+.ritual--revelar .md-figura-traco {
+  stroke-dasharray: 1;
+}
+
+.ritual--revelar .md-orbita--dentro {
+  animation: md-tracar 1.1s cubic-bezier(0.45, 0, 0.2, 1) 0.4s both;
+}
+
+.ritual--revelar .md-orbita--meio {
+  animation: md-tracar 1.3s cubic-bezier(0.45, 0, 0.2, 1) 0.65s both;
+}
+
+.ritual--revelar .md-orbita--fora {
+  animation: md-surgir 1.2s ease 1s both;
+}
+
+.ritual--revelar .md-rosacea {
+  animation:
+    md-surgir 1.5s ease 0.7s both,
+    md-deriva 240s steps(2400) infinite;
+}
+
+.ritual--revelar .md-figura-traco {
+  animation: md-tracar 1.7s cubic-bezier(0.45, 0, 0.2, 1) 1.1s both;
+}
+
+.ritual--revelar .md-figura-traco + .md-figura-traco {
+  animation-delay: 1.4s;
+}
+
+.ritual--revelar .md-eixos,
+.ritual--revelar .md-poeira {
+  animation: md-surgir 1.4s ease 1.3s both;
+}
+
+/* The ring of the sky turns into place, the way the ring of an astrolabe is set. */
+.ritual--revelar .md-ceu {
+  animation: md-assentar 1.9s cubic-bezier(0.2, 0.7, 0.2, 1) 1.2s both;
+}
+
+.ritual--revelar .md-marca {
+  animation: md-nascer 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+  animation-delay: 2.9s;
+}
+
+.ritual--revelar .md-marca:nth-child(1) {
+  animation-delay: 2.2s;
+}
+
+.ritual--revelar .md-marca:nth-child(2) {
+  animation-delay: 2.34s;
+}
+
+.ritual--revelar .md-marca:nth-child(3) {
+  animation-delay: 2.48s;
+}
+
+.ritual--revelar .md-marca:nth-child(4) {
+  animation-delay: 2.62s;
+}
+
+.ritual--revelar .md-marca:nth-child(5) {
+  animation-delay: 2.76s;
+}
+
+@keyframes md-surgir {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes md-tracar {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes md-nascer {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes md-assentar {
+  from {
+    opacity: 0;
+    transform: rotate(-26deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes md-deriva {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes md-respirar {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .art-intro,
+  .art-intro *,
+  .art-diagram,
+  .art-diagram * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,1721 @@
+/* Jung: the screens. Centred means ritual; left-aligned means work. */
+
+/* ---------- shell and tabs ---------- */
+
+.casca {
+  min-height: 100dvh;
+  padding-bottom: var(--abas-altura);
+}
+
+.abas {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-around;
+  height: var(--abas-altura);
+  padding: 0 0.5rem env(safe-area-inset-bottom, 0px);
+  background: rgba(23, 26, 31, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid var(--linha);
+}
+
+.aba {
+  flex: 1;
+  max-width: 6.5rem;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.2rem;
+  color: var(--nevoa);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.aba:hover {
+  color: var(--papel);
+}
+
+.abas-marca {
+  display: none;
+}
+
+.aba--ativa {
+  color: var(--ouro);
+}
+
+@media (min-width: 60rem) {
+  :root {
+    --abas-altura: 0px;
+  }
+
+  .casca {
+    display: grid;
+    grid-template-columns: 13.5rem minmax(0, 1fr);
+    padding-bottom: 0;
+  }
+
+  .abas {
+    position: sticky;
+    top: 0;
+    order: -1;
+    height: 100dvh;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 0.25rem;
+    padding: 3rem 1rem;
+    border-top: 0;
+    border-right: 1px solid var(--linha);
+    background: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .abas-marca {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0 0.6rem;
+    margin-bottom: 2.25rem;
+    color: var(--ouro);
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+
+  .abas-marca span {
+    color: var(--papel);
+  }
+
+  .aba {
+    flex: none;
+    max-width: none;
+    grid-template-columns: auto 1fr;
+    justify-items: start;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 0.7rem 0.75rem;
+    font-size: 0.9375rem;
+  }
+}
+
+/* ---------- opening sequence ---------- */
+
+.intro {
+  min-height: 100dvh;
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 1.25rem var(--margem) 2rem;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  gap: 1.5rem;
+  text-align: center;
+}
+
+.intro-topo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 2.75rem;
+}
+
+.intro-passos {
+  flex: 1;
+  display: flex;
+  gap: 0.3rem;
+  list-style: none;
+}
+
+.intro-passos li {
+  flex: 1;
+  height: 2px;
+  background: var(--linha);
+  overflow: hidden;
+}
+
+.intro-passos span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--ouro);
+}
+
+.intro-passos .feito span {
+  width: 100%;
+}
+
+.intro-passos .atual span {
+  width: 100%;
+  animation: encher linear both;
+}
+
+.intro-arte {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+
+.intro-arte svg {
+  width: min(20rem, 72vw, 42dvh);
+  height: auto;
+}
+
+.intro-texto {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  min-height: 13.5rem;
+  animation: surgir 0.7s ease both;
+}
+
+.intro-texto .texto-jung {
+  color: var(--nevoa);
+  text-wrap: pretty;
+}
+
+.intro-base {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@keyframes encher {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- the twenty questions ---------- */
+
+.progresso {
+  height: 2px;
+  background: var(--linha);
+}
+
+.progresso span {
+  display: block;
+  height: 100%;
+  background: var(--ouro);
+  transition: width 0.5s ease;
+}
+
+.pergunta {
+  display: grid;
+  gap: 0.875rem;
+}
+
+.pergunta-ponte {
+  font-family: var(--serif);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--nevoa);
+}
+
+.pergunta-texto {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.5rem;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  text-wrap: pretty;
+}
+
+.respostas {
+  list-style: none;
+  display: grid;
+  margin-bottom: 1rem;
+}
+
+.respostas li {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.875rem 0;
+  border-top: 1px solid var(--linha);
+}
+
+.respostas-pergunta {
+  font-family: var(--serif);
+  color: var(--nevoa);
+}
+
+.respostas .palavras-tuas {
+  color: var(--papel);
+  font-size: 0.9375rem;
+}
+
+/* The way in with an example person, kept apart from the real first step. */
+.exemplo {
+  display: grid;
+  justify-items: start;
+  gap: 0.875rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--linha);
+}
+
+/* ---------- the map of the psyche ---------- */
+
+.mapa-moldura {
+  width: 100%;
+  max-width: 21.25rem;
+  margin: 0 auto;
+}
+
+.mapa-moldura--pequena {
+  max-width: 11rem;
+}
+
+.mapa {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.mapa-eixo {
+  stroke: var(--linha);
+  stroke-width: 0.5;
+}
+
+.mapa-orbita {
+  fill: none;
+  stroke: var(--linha);
+  stroke-width: 1;
+  transform-origin: 170px 170px;
+}
+
+.mapa-orbita--fora {
+  stroke: var(--sombra);
+  stroke-dasharray: 1 5;
+  stroke-linecap: round;
+}
+
+.mapa-orbita--meio {
+  stroke: var(--agua);
+  stroke-opacity: 0.45;
+}
+
+.mapa-orbita--dentro {
+  stroke: var(--ouro);
+  stroke-opacity: 0.5;
+}
+
+.mapa-self {
+  fill: var(--ouro);
+}
+
+.mapa-self-anel {
+  fill: none;
+  stroke: var(--ouro);
+  stroke-width: 0.75;
+  stroke-opacity: 0.7;
+  transform-origin: 170px 170px;
+}
+
+/* A shadow that changes state glides along its radius to the new orbit. */
+.mapa-marca {
+  transition: transform 1.4s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.mapa-marca path {
+  stroke-width: 1.25;
+  transition: fill 0.6s ease, stroke 0.6s ease;
+}
+
+/* The names, written along the orbits. */
+.mapa-nome {
+  font-family: var(--sans);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  fill: var(--nevoa);
+  pointer-events: none;
+  animation: md-surgir 0.9s ease both;
+  transition: fill 0.3s ease;
+}
+
+.mapa-nome--em_resolucao {
+  fill: var(--agua);
+}
+
+.mapa-nome--escolhido {
+  fill: var(--papel);
+}
+
+.mapa--a-trabalhar .mapa-nome {
+  display: none;
+}
+
+.mapa-marca[role='button'] {
+  cursor: pointer;
+  outline: none;
+}
+
+.mapa-marca--ativa path {
+  fill: var(--sombra);
+  stroke: var(--nevoa);
+}
+
+.mapa-marca--em_resolucao path {
+  fill: var(--noite);
+  stroke: var(--agua);
+  stroke-width: 1.75;
+}
+
+.mapa-marca--integrada path {
+  fill: var(--ouro);
+  stroke: var(--ouro);
+}
+
+.mapa-marca--candidata path {
+  fill: none;
+  stroke: var(--nevoa);
+  stroke-dasharray: 2 2.5;
+}
+
+.mapa-halo {
+  fill: none;
+  stroke: var(--papel);
+  stroke-width: 0.75;
+}
+
+.mapa-marca:focus-visible .mapa-halo,
+.mapa-marca:focus-visible path {
+  stroke: var(--agua);
+}
+
+.mapa--a-trabalhar .mapa-orbita--fora {
+  animation: girar 40s linear infinite;
+}
+
+.mapa--a-trabalhar .mapa-orbita--meio {
+  stroke-dasharray: 60 518;
+  stroke-opacity: 0.9;
+  animation: girar 9s linear infinite reverse;
+}
+
+.mapa--a-trabalhar .mapa-orbita--dentro {
+  stroke-dasharray: 40 368.4;
+  stroke-opacity: 0.9;
+  animation: girar 6s linear infinite;
+}
+
+.mapa--a-trabalhar .mapa-self-anel {
+  animation: respirar 2.4s ease-in-out infinite;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.5rem;
+  list-style: none;
+  font-size: 0.8125rem;
+  color: var(--nevoa);
+}
+
+.legenda li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.losango {
+  flex: none;
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin: 0 0.15rem;
+  transform: rotate(45deg);
+  border: 1px solid var(--nevoa);
+  background: var(--sombra);
+}
+
+.losango--em_resolucao {
+  border: 1.5px solid var(--agua);
+  background: transparent;
+}
+
+.losango--integrada {
+  border-color: var(--ouro);
+  background: var(--ouro);
+}
+
+.losango--candidata {
+  border-style: dashed;
+  background: transparent;
+}
+
+/* ---------- shadows ---------- */
+
+.sombras-lista {
+  list-style: none;
+  display: grid;
+}
+
+.sombra {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.125rem 0;
+  border-top: 1px solid var(--linha);
+}
+
+.sombras-lista .sombra:last-child {
+  border-bottom: 1px solid var(--linha);
+}
+
+.sombra-cabeca {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sombra-cabeca--fixa {
+  cursor: default;
+}
+
+.sombra-nome {
+  flex: 1;
+  font-family: var(--serif);
+  font-size: 1.3125rem;
+  line-height: 1.25;
+}
+
+.sombra-estado {
+  font-size: 0.8125rem;
+  color: var(--nevoa);
+  white-space: nowrap;
+}
+
+.sombra-frase {
+  padding-left: 1.65rem;
+  color: var(--nevoa);
+  text-wrap: pretty;
+}
+
+.sombra--aberta .sombra-frase {
+  color: var(--papel);
+}
+
+.sombra > .pilha,
+.sombra > .sombra-detalhe,
+.sombra > .linha-acoes,
+.sombra > .quieto {
+  padding-left: 1.65rem;
+}
+
+.sombra--candidata .sombra-nome {
+  color: var(--nevoa);
+}
+
+.sombra-detalhe {
+  display: grid;
+  gap: 0.875rem;
+}
+
+.sombra-detalhe dt {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--nevoa);
+  margin-bottom: 0.15rem;
+}
+
+.sombra-detalhe dd {
+  text-wrap: pretty;
+}
+
+.notas {
+  list-style: none;
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.9375rem;
+}
+
+.notas li {
+  padding-left: 0.875rem;
+  border-left: 1px solid var(--linha);
+}
+
+.percurso {
+  list-style: none;
+  display: grid;
+}
+
+.percurso li {
+  display: grid;
+  grid-template-columns: 6.25rem minmax(0, 1fr);
+  gap: 0.875rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--linha);
+  font-size: 0.9375rem;
+}
+
+.percurso strong {
+  display: block;
+  font-weight: 500;
+}
+
+.percurso-data {
+  font-size: 0.8125rem;
+  color: var(--nevoa);
+  padding-top: 0.1rem;
+}
+
+/* The first time the five shadows are shown, they arrive one after another. */
+.revelar .mapa-moldura,
+.revelar > .texto-jung,
+.revelar .sombras-lista .sombra {
+  animation: surgir 0.9s ease both;
+}
+
+.revelar .mapa-moldura {
+  animation-delay: 0.2s;
+}
+
+/* On the map, each mark and its name arrive with their line in the list below. */
+.revelar .mapa > g,
+.revelar .mapa > text {
+  animation: md-surgir 0.9s ease both;
+}
+
+.revelar .mapa > g:nth-of-type(1),
+.revelar .mapa > text:nth-of-type(1) {
+  animation-delay: 1.2s;
+}
+
+.revelar .mapa > g:nth-of-type(2),
+.revelar .mapa > text:nth-of-type(2) {
+  animation-delay: 1.6s;
+}
+
+.revelar .mapa > g:nth-of-type(3),
+.revelar .mapa > text:nth-of-type(3) {
+  animation-delay: 2s;
+}
+
+.revelar .mapa > g:nth-of-type(4),
+.revelar .mapa > text:nth-of-type(4) {
+  animation-delay: 2.4s;
+}
+
+.revelar .mapa > g:nth-of-type(5),
+.revelar .mapa > text:nth-of-type(5) {
+  animation-delay: 2.8s;
+}
+
+.revelar > .texto-jung {
+  animation-delay: 0.7s;
+}
+
+.revelar .sombras-lista .sombra:nth-child(1) {
+  animation-delay: 1.2s;
+}
+
+.revelar .sombras-lista .sombra:nth-child(2) {
+  animation-delay: 1.6s;
+}
+
+.revelar .sombras-lista .sombra:nth-child(3) {
+  animation-delay: 2s;
+}
+
+.revelar .sombras-lista .sombra:nth-child(4) {
+  animation-delay: 2.4s;
+}
+
+.revelar .sombras-lista .sombra:nth-child(5) {
+  animation-delay: 2.8s;
+}
+
+/* ---------- work cards and help ---------- */
+
+.trabalho {
+  display: grid;
+  gap: 0.625rem;
+  padding: 0.25rem 0 0.25rem 1.125rem;
+  border-left: 2px solid var(--ouro);
+}
+
+.trabalho--fechado {
+  border-left-color: var(--linha);
+}
+
+.trabalho--fechado .trabalho-texto {
+  color: var(--nevoa);
+}
+
+.trabalho-tipo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ouro);
+}
+
+.trabalho--fechado .trabalho-tipo {
+  color: var(--nevoa);
+}
+
+.trabalho-sombra {
+  font-weight: 400;
+  color: var(--nevoa);
+}
+
+.trabalho-texto {
+  font-family: var(--serif);
+  font-size: 1.1875rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.trabalho-resposta {
+  padding: 0.625rem 0.875rem;
+  background: var(--ardosia);
+  border-radius: var(--raio);
+  font-size: 0.9375rem;
+  white-space: pre-wrap;
+}
+
+.ajuda {
+  display: grid;
+  gap: 0.875rem;
+  padding: 1.125rem 1.25rem;
+  background: var(--ardosia);
+  border-left: 2px solid var(--rosa);
+  border-radius: var(--raio);
+}
+
+.ajuda-titulo {
+  font-weight: 600;
+}
+
+.ajuda ul,
+.contactos {
+  list-style: none;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.ajuda li,
+.contactos li {
+  display: grid;
+  grid-template-columns: 7.75rem minmax(0, 1fr);
+  gap: 0.875rem;
+  align-items: baseline;
+  font-size: 0.875rem;
+  color: var(--nevoa);
+}
+
+.ajuda li a,
+.contactos li a {
+  font-family: var(--serif);
+  font-size: 1.1875rem;
+  color: var(--ouro);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.ajuda li strong,
+.contactos li strong {
+  display: block;
+  color: var(--papel);
+  font-weight: 500;
+}
+
+/* ---------- quotations ---------- */
+
+/* Roman is the app speaking. Italic is somebody being quoted: Carl Jung, the Stoics, Plato. */
+.citacao blockquote {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.citacao figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--nevoa);
+}
+
+.citacao--grande {
+  text-align: center;
+}
+
+.citacao--grande blockquote {
+  font-size: clamp(1.4375rem, 1.2rem + 1.1vw, 1.75rem);
+  line-height: 1.32;
+  letter-spacing: -0.008em;
+  text-wrap: balance;
+}
+
+.citacao--grande figcaption {
+  margin-top: 1rem;
+}
+
+/* ---------- the morning ritual ---------- */
+
+.ritual {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.ritual-imagem {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  text-align: center;
+}
+
+.ritual-imagem img {
+  display: block;
+  width: min(19rem, 78%);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  outline: 1px solid rgba(205, 174, 107, 0.55);
+  outline-offset: 0.625rem;
+  margin: 0.625rem 0;
+  background: var(--ardosia);
+}
+
+/* The app's own image has its ring of the sky for a frame, drawn live or as a picture. */
+.ritual-imagem .md,
+.ritual-imagem img.imagem-simbolica {
+  width: min(23rem, 100%);
+  margin: 0 auto;
+  outline: none;
+}
+
+.ritual-imagem figcaption {
+  font-family: var(--serif);
+  font-size: 1.1875rem;
+  line-height: 1.4;
+  color: var(--nevoa);
+  text-wrap: balance;
+}
+
+/* What the image shows, for whoever asks. */
+.ler-imagem {
+  max-width: 27rem;
+  margin-top: -0.5rem;
+  font-size: 0.875rem;
+  color: var(--nevoa);
+}
+
+.ler-imagem summary {
+  display: inline-block;
+  padding: 0.25rem 0.125rem;
+  list-style: none;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--sombra);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.ler-imagem summary::-webkit-details-marker {
+  display: none;
+}
+
+.ler-imagem summary:hover {
+  color: var(--papel);
+  text-decoration-color: var(--ouro);
+}
+
+.ler-imagem[open] summary {
+  color: var(--papel);
+}
+
+.ler-imagem p {
+  margin-top: 0.625rem;
+  line-height: 1.6;
+  text-align: left;
+  text-wrap: pretty;
+}
+
+.ritual-sombras {
+  list-style: none;
+  display: grid;
+  gap: 1.375rem;
+}
+
+.ritual-sombras li {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.ritual-sombra-nome {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.ritual-sombras li > p:last-child {
+  padding-left: 1.5rem;
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.foco {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  padding: 2rem 0;
+  border-block: 1px solid rgba(205, 174, 107, 0.5);
+  text-align: center;
+}
+
+.foco-rotulo {
+  font-size: 0.8125rem;
+  color: var(--nevoa);
+}
+
+.foco-frase {
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 1.25rem + 1.2vw, 1.875rem);
+  line-height: 1.25;
+  letter-spacing: -0.008em;
+  color: var(--ouro);
+  text-wrap: balance;
+}
+
+.tom {
+  display: grid;
+  gap: 0.5rem;
+  padding-left: 1rem;
+  border-left: 1px solid var(--agua);
+}
+
+.tom-rotulo {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--agua);
+}
+
+.factos {
+  list-style: none;
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.9375rem;
+  color: var(--nevoa);
+}
+
+/* The one orchestrated moment of the day: the first time the ritual is opened, the image
+   draws itself (see art.css) and then the words arrive, one part after another. */
+.ritual--revelar .ritual-imagem img {
+  animation: surgir 1.6s ease both;
+}
+
+.ritual--revelar .ritual-imagem figcaption,
+.ritual--revelar .ritual-imagem .ler-imagem,
+.ritual--revelar .ritual-parte {
+  animation: surgir 1.1s ease both;
+}
+
+.ritual--revelar .ritual-imagem figcaption {
+  animation-delay: 2.5s;
+}
+
+.ritual--revelar .ritual-parte:nth-child(2) {
+  animation-delay: 3.1s;
+}
+
+.ritual--revelar .ritual-parte:nth-child(3) {
+  animation-delay: 3.8s;
+}
+
+.ritual--revelar .ritual-imagem .ler-imagem,
+.ritual--revelar .ritual-parte:nth-child(n + 4) {
+  animation-delay: 4.3s;
+}
+
+/* audio */
+
+.leitor {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 22rem;
+  margin: 0 auto;
+}
+
+.leitor-botao {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 1px solid var(--ouro);
+  border-radius: 50%;
+  background: none;
+  color: var(--ouro);
+  cursor: pointer;
+}
+
+.leitor-botao:hover {
+  background: rgba(205, 174, 107, 0.1);
+}
+
+.leitor--a-tocar .leitor-botao {
+  animation: ondas 2.2s ease-out infinite;
+}
+
+.leitor-corpo {
+  flex: 1;
+  display: grid;
+  gap: 0.35rem;
+  text-align: left;
+}
+
+.leitor-titulo {
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.leitor-barra {
+  display: block;
+  height: 2px;
+  background: var(--linha);
+}
+
+.leitor-barra span {
+  display: block;
+  height: 100%;
+  background: var(--ouro);
+}
+
+@keyframes ondas {
+  0% {
+    box-shadow: 0 0 0 0 rgba(205, 174, 107, 0.4), 0 0 0 0 rgba(205, 174, 107, 0.25);
+  }
+  100% {
+    box-shadow: 0 0 0 0.875rem rgba(205, 174, 107, 0), 0 0 0 1.75rem rgba(205, 174, 107, 0);
+  }
+}
+
+/* ---------- lists with hairlines ---------- */
+
+.lista-linhas {
+  list-style: none;
+  display: grid;
+}
+
+.lista-linhas > li {
+  border-top: 1px solid var(--linha);
+}
+
+.lista-linhas > li:last-child {
+  border-bottom: 1px solid var(--linha);
+}
+
+.linha-botao {
+  display: grid;
+  gap: 0.2rem;
+  width: 100%;
+  padding: 1rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.linha-botao:hover .linha-titulo {
+  color: var(--ouro);
+}
+
+.linha-data {
+  font-size: 0.8125rem;
+  color: var(--nevoa);
+}
+
+.linha-titulo {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  line-height: 1.3;
+  transition: color 0.15s ease;
+}
+
+.registo--aberto {
+  display: grid;
+  gap: 0.75rem;
+  padding-bottom: 1.375rem;
+}
+
+.registo--aberto > .linha-data {
+  padding-top: 1rem;
+}
+
+.devolucao {
+  padding-left: 1rem;
+  border-left: 1px solid var(--ouro);
+}
+
+.codigo {
+  padding: 1.25rem 0;
+  border-block: 1px solid var(--linha);
+  font-family: var(--serif);
+  font-size: 2.25rem;
+  letter-spacing: 0.22em;
+  text-align: center;
+  color: var(--ouro);
+  user-select: all;
+}
+
+/* ---------- the path ---------- */
+
+.licoes {
+  list-style: none;
+  display: grid;
+}
+
+.licao {
+  border-top: 1px solid var(--linha);
+}
+
+.licao:last-child {
+  border-bottom: 1px solid var(--linha);
+}
+
+.licao a {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.875rem;
+  padding: 1rem 0;
+  text-decoration: none;
+}
+
+.licao-numero {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--sombra);
+}
+
+.licao--feita .licao-numero {
+  color: var(--ouro);
+}
+
+.licao--seguinte .licao-numero {
+  color: var(--papel);
+}
+
+.licao-corpo {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.licao-titulo {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  line-height: 1.3;
+  transition: color 0.15s ease;
+}
+
+.licao a:hover .licao-titulo {
+  color: var(--ouro);
+}
+
+.licao-estado {
+  white-space: nowrap;
+}
+
+.leitura {
+  display: grid;
+  gap: 1.25rem;
+  font-family: var(--serif);
+  font-size: 1.1875rem;
+  line-height: 1.62;
+  text-wrap: pretty;
+}
+
+.leitura > .subtitulo {
+  margin-top: 1rem;
+}
+
+.leitura .citacao {
+  margin: 0.5rem 0;
+  padding-left: 1.125rem;
+  border-left: 1px solid var(--ouro);
+}
+
+.leitura .citacao figcaption,
+.diagrama figcaption {
+  font-family: var(--sans);
+}
+
+.diagrama {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0.75rem 0;
+  font-family: var(--sans);
+}
+
+.diagrama svg {
+  width: 100%;
+  max-width: 30rem;
+  margin: 0 auto;
+}
+
+.diagrama figcaption {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--nevoa);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.passos,
+.pontos {
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+}
+
+.passos {
+  counter-reset: passo;
+}
+
+.passos li,
+.pontos li {
+  position: relative;
+  display: grid;
+  gap: 0.15rem;
+  padding-left: 2.5rem;
+}
+
+.passos li::before {
+  counter-increment: passo;
+  content: counter(passo);
+  position: absolute;
+  left: 0;
+  top: 0.1rem;
+  display: grid;
+  place-items: center;
+  width: 1.625rem;
+  height: 1.625rem;
+  border: 1px solid var(--ouro);
+  border-radius: 50%;
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  line-height: 1;
+  color: var(--ouro);
+}
+
+.pontos li {
+  padding-left: 1.5rem;
+}
+
+.pontos li::before {
+  content: '';
+  position: absolute;
+  left: 0.15rem;
+  top: 0.6em;
+  width: 0.4rem;
+  height: 0.4rem;
+  transform: rotate(45deg);
+  background: var(--ouro);
+}
+
+.passos strong,
+.pontos strong {
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.tabela-rolo {
+  overflow-x: auto;
+  margin-inline: calc(var(--margem) * -1);
+  padding-inline: var(--margem);
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.tabela th,
+.tabela td {
+  padding: 0.65rem 1rem 0.65rem 0;
+  border-top: 1px solid var(--linha);
+  text-align: left;
+  vertical-align: top;
+}
+
+.tabela th {
+  font-weight: 500;
+  color: var(--nevoa);
+}
+
+.tabela td:last-child,
+.tabela th:last-child {
+  padding-right: 0;
+}
+
+.tabela--matriz {
+  min-width: 32rem;
+}
+
+.tabela--matriz thead th {
+  border-top: 0;
+  color: var(--papel);
+}
+
+.tabela--matriz thead th:nth-child(2) {
+  color: var(--nevoa);
+}
+
+.tabela--matriz thead th:nth-child(3) {
+  color: var(--ouro);
+}
+
+/* ---------- the chart ---------- */
+
+.roda {
+  display: block;
+  width: 100%;
+  max-width: 24rem;
+  height: auto;
+  margin: 0 auto;
+}
+
+.roda-anel {
+  fill: none;
+  stroke: var(--ouro);
+  stroke-width: 0.75;
+  stroke-opacity: 0.7;
+}
+
+.roda-anel--forte {
+  stroke-width: 1.25;
+  stroke-opacity: 1;
+}
+
+.roda-anel--fino {
+  stroke-width: 0.5;
+  stroke-opacity: 0.4;
+}
+
+.roda-traco,
+.roda-divisao {
+  stroke: var(--ouro);
+  stroke-width: 0.5;
+  stroke-opacity: 0.6;
+}
+
+.roda-signo {
+  fill: var(--ouro);
+  font-family: var(--simbolos);
+  font-size: 15px;
+}
+
+.roda-casa {
+  stroke: var(--sombra);
+  stroke-width: 0.5;
+}
+
+.roda-casa--angulo {
+  stroke: var(--ouro);
+  stroke-width: 0.9;
+  stroke-opacity: 0.85;
+}
+
+.roda-aspeto {
+  stroke-width: 0.6;
+  stroke-opacity: 0.6;
+  stroke: var(--nevoa);
+}
+
+.roda-aspeto--conjunction {
+  stroke: var(--ouro);
+}
+
+.roda-aspeto--trine,
+.roda-aspeto--sextile {
+  stroke: var(--agua);
+}
+
+.roda-aspeto--square,
+.roda-aspeto--opposition {
+  stroke: var(--nevoa);
+  stroke-dasharray: 3 2.5;
+}
+
+.roda-marca {
+  stroke: var(--papel);
+  stroke-width: 0.75;
+}
+
+.roda-astro {
+  fill: var(--papel);
+  font-family: var(--simbolos);
+  font-size: 15px;
+}
+
+.roda-astro--luz {
+  fill: var(--ouro);
+  font-size: 17px;
+}
+
+.roda-angulo {
+  fill: var(--nevoa);
+  font-family: var(--sans);
+  font-size: 8.5px;
+}
+
+.roda-centro {
+  fill: var(--ouro);
+}
+
+.tres-grandes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding: 1.125rem 0;
+  border-block: 1px solid var(--linha);
+  text-align: center;
+}
+
+.tres-grandes dt {
+  font-size: 0.8125rem;
+  color: var(--nevoa);
+}
+
+.tres-grandes dd {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.sugestoes {
+  list-style: none;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  background: var(--ardosia);
+  max-height: 16rem;
+  overflow-y: auto;
+}
+
+.sugestoes li + li {
+  border-top: 1px solid var(--linha);
+}
+
+.sugestoes button {
+  width: 100%;
+  padding: 0.75rem 0.875rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9375rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sugestoes button:hover,
+.sugestoes button:focus-visible {
+  background: var(--grafite);
+}
+
+/* ---------- conversation ---------- */
+
+.conversa {
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - var(--abas-altura));
+}
+
+.conversa-fio {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 2rem var(--margem) 1.5rem;
+}
+
+.conversa-coluna {
+  width: 100%;
+  max-width: 40rem;
+  margin: 0 auto;
+  display: grid;
+  gap: 1.75rem;
+}
+
+.conversa-vazia {
+  display: grid;
+  gap: 0.75rem;
+  padding-top: 18dvh;
+  text-align: center;
+  justify-items: center;
+}
+
+.conversa-vazia .texto-jung {
+  font-size: 1.625rem;
+  line-height: 1.25;
+}
+
+.conversa-vazia .quieto {
+  max-width: 28rem;
+  text-wrap: pretty;
+}
+
+.mensagem {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.mensagem--tu {
+  justify-self: end;
+  max-width: 88%;
+  padding: 0.75rem 1rem;
+  background: var(--ardosia);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  font-size: 0.9375rem;
+}
+
+.mensagem-contexto {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--agua);
+}
+
+.mensagem--jung {
+  gap: 1.125rem;
+  padding-right: 0.5rem;
+}
+
+.anexos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.anexo-imagem img {
+  display: block;
+  max-width: 11rem;
+  max-height: 15rem;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+}
+
+.anexo-audio {
+  display: grid;
+  gap: 0.4rem;
+  width: 100%;
+  min-width: 14rem;
+}
+
+.anexo-audio audio {
+  width: 100%;
+  height: 2.5rem;
+}
+
+.compositor {
+  flex: none;
+  padding: 0.75rem var(--margem) 0.875rem;
+  border-top: 1px solid var(--linha);
+  background: var(--noite);
+}
+
+.compositor .conversa-coluna {
+  gap: 0.625rem;
+}
+
+.contextos {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.contextos::-webkit-scrollbar {
+  display: none;
+}
+
+.contexto {
+  flex: none;
+  min-height: 2rem;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  background: none;
+  color: var(--nevoa);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.contexto--ativo {
+  border-color: var(--agua);
+  color: var(--agua);
+}
+
+/* On a phone the four choices fit in one row without scrolling. */
+@media (max-width: 26rem) {
+  .contextos {
+    gap: 0.3rem;
+  }
+
+  .contexto {
+    padding: 0.25rem 0.5rem;
+  }
+}
+
+.compositor-linha {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.compositor-linha textarea {
+  resize: none;
+  max-height: 32dvh;
+}
+
+.compositor-botoes {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.compositor-botoes .botao {
+  margin-left: auto;
+  min-height: 2.75rem;
+  padding-inline: 1.25rem;
+}
+
+.pendentes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.pendente {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.pendente img {
+  display: block;
+  width: 3.5rem;
+  height: 3.5rem;
+  object-fit: cover;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+}
+
+.pendente-audio {
+  max-width: 16rem;
+  padding: 0.5rem 2rem 0.5rem 0.75rem;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  font-size: 0.8125rem;
+  color: var(--nevoa);
+}
+
+.pendente button {
+  position: absolute;
+  top: -0.5rem;
+  right: -0.5rem;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 1px solid var(--sombra);
+  border-radius: 50%;
+  background: var(--noite);
+  color: var(--papel);
+  font-size: 0.9375rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* ---------- account ---------- */
+
+.foto {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.foto-moldura {
+  flex: none;
+  width: 5.5rem;
+  height: 5.5rem;
+  border: 1px solid var(--sombra);
+  border-radius: 50%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.foto-moldura img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.foto-moldura span {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--sombra);
+}
+
+.licao-pagina {
+  gap: 2rem;
+}

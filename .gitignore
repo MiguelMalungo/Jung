@@ -1,0 +1,12 @@
+node_modules/
+dist.nosync/
+dist-browser.nosync/
+data.nosync/
+git.nosync/
+browser/gerado/
+.env
+.env.local
+.env.*.local
+*.log
+.DS_Store
+.claude/
