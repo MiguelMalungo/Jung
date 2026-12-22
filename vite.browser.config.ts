@@ -62,6 +62,31 @@ export function standIns(): Plugin {
   };
 }
 
+/** Files the app asks for only later, when a screen needs them: not part of getting started. */
+const LATER = /^(cities)$/;
+
+/**
+ * Writes into the page the names of the files the server code is made of. They are asked
+ * for one after another as the code reaches them; with the list, the app asks for all of
+ * them at once (browser/transport.ts).
+ */
+function startFiles(): Plugin {
+  return {
+    name: 'jung:start-files',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler(_html, ctx) {
+        const files = Object.values(ctx.bundle ?? {});
+        const code = files.filter((f) => f.type === 'chunk' && !f.isEntry && !LATER.test(f.name)).map((f) => f.fileName);
+        const database = files.filter((f) => f.type === 'asset' && f.fileName.endsWith('.wasm')).map((f) => f.fileName);
+        if (!code.length) return [];
+        return [{ tag: 'meta', attrs: { name: 'jung-arranque', content: [...code, ...database].sort().join(' ') }, injectTo: 'head' }];
+      },
+    },
+  };
+}
+
 function forStaticHosting(): Plugin {
   return {
     name: 'jung:static-hosting',
@@ -80,7 +105,7 @@ function forStaticHosting(): Plugin {
 
 export default defineConfig({
   base,
-  plugins: [standIns(), react(), forStaticHosting()],
+  plugins: [standIns(), react(), startFiles(), forStaticHosting()],
   resolve: { alias: packageStandIns() },
   build: {
     outDir,

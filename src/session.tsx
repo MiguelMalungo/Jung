@@ -12,10 +12,10 @@ export function useMeQuery() {
   return useQuery({
     queryKey: ME_KEY,
     queryFn: () => api<MeResponse>('/me'),
-    // "Not signed in" is an answer, not a failure. Anything else (the server still
-    // starting, a dropped connection) is tried again for a few seconds before saying so,
-    // and then keeps being tried quietly while the message is on screen.
-    retry: (count, error) => !(error instanceof ApiFailure && error.status === 401) && count < 5,
+    // "Not signed in" is an answer, not a failure, and so is "already open in another tab".
+    // Anything else (the server still starting, a dropped connection) is tried again for a
+    // few seconds before saying so, and then keeps being tried quietly while the message is on screen.
+    retry: (count, error) => !(error instanceof ApiFailure && (error.status === 401 || error.code === 'aberta')) && count < 5,
     retryDelay: (attempt) => Math.min(600 * 2 ** attempt, 2500),
     refetchInterval: (query) => {
       const error = query.state.error;

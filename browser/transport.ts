@@ -7,8 +7,33 @@ import type { Handle } from './server';
 export const inBrowser: boolean = true;
 
 let starting: Promise<Handle> | null = null;
+let hinted = false;
+
+/**
+ * The server code arrives in several files, and each is only asked for when the one before
+ * it has run. The page lists them (vite.browser.config.ts), so they can all be asked for at
+ * once: the code then finds each one already here.
+ */
+function hintStartFiles(): void {
+  if (hinted || typeof document === 'undefined') return;
+  hinted = true;
+  const files = document.querySelector<HTMLMetaElement>('meta[name="jung-arranque"]')?.content.split(' ').filter(Boolean) ?? [];
+  for (const file of files) {
+    const link = document.createElement('link');
+    if (file.endsWith('.wasm')) {
+      link.rel = 'preload';
+      link.as = 'fetch';
+      link.crossOrigin = 'anonymous';
+    } else {
+      link.rel = 'modulepreload';
+    }
+    link.href = import.meta.env.BASE_URL + file;
+    document.head.append(link);
+  }
+}
 
 function server(): Promise<Handle> {
+  hintStartFiles();
   starting ??= import('./server')
     .then((m) => m.start())
     .catch((e: unknown) => {
@@ -21,7 +46,7 @@ function server(): Promise<Handle> {
 
 function startFailure(e: unknown): ApiFailure {
   if ((e as { code?: string } | null)?.code === 'aberta') {
-    return new ApiFailure(0, 'A Jung já está aberta noutro separador deste navegador. Continua por lá, ou fecha esse separador e tenta de novo.', 'arranque');
+    return new ApiFailure(0, 'A Jung já está aberta noutro separador deste navegador. Continua por lá, ou fecha esse separador e tenta de novo.', 'aberta');
   }
   console.error('[jung] a app não arrancou:', e);
   return new ApiFailure(0, 'Não foi possível abrir a Jung neste navegador. Verifica a ligação e tenta de novo.', 'arranque');

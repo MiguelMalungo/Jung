@@ -20,7 +20,8 @@ function stop(message) {
 }
 
 function git(args, options = {}) {
-  return execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'], ...options }).trim();
+  // With its output shown on screen (the push), there is nothing to hand back.
+  return (execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'], ...options }) ?? '').trim();
 }
 
 if (!fs.existsSync(path.join(built, 'index.html')) || !fs.existsSync(path.join(built, '404.html'))) {

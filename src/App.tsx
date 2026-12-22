@@ -21,6 +21,7 @@ import { Questions } from './screens/Questions';
 import { Shadows } from './screens/Shadows';
 import { Today } from './screens/Today';
 import { INTRO_SEEN, SessionProvider, useMeQuery } from './session';
+import { inBrowser } from './transport';
 
 function Splash({ message }: { message?: string }) {
   return (
@@ -84,13 +85,18 @@ export function App() {
   // "Has seen the opening sequence" is read again on every navigation, because it changes while the app is open.
   useLocation();
 
-  if (me.isPending) return <Splash />;
+  const seenIntro = localStorage.getItem(INTRO_SEEN) === '1';
+  // Where the app runs by itself in the browser there is no account to wait for, so a first
+  // visit opens on the introduction at once, while the rest of the app gets ready behind it.
+  const introMeanwhile = inBrowser && me.isPending && !seenIntro;
+
+  if (me.isPending && !introMeanwhile) return <Splash />;
   const signedOut = me.isError && me.error instanceof ApiFailure && me.error.status === 401;
   if (me.isError && !signedOut) {
     return (
       <main className="ecra-inteiro">
         <p className="texto-jung centro">
-          {me.error instanceof ApiFailure && me.error.code === 'arranque' ? me.error.message : 'Não foi possível ligar ao servidor.'}
+          {me.error instanceof ApiFailure && (me.error.code === 'arranque' || me.error.code === 'aberta') ? me.error.message : 'Não foi possível ligar ao servidor.'}
         </p>
         <button className="botao botao--linha" onClick={() => void me.refetch()}>
           Tentar de novo
@@ -99,18 +105,19 @@ export function App() {
     );
   }
   const session = signedOut ? null : (me.data ?? null);
-  const seenIntro = localStorage.getItem(INTRO_SEEN) === '1';
   // Where there is no account screen, a person who has not started yet still begins with the opening sequence.
   const startAtIntro = !!session && session.capabilities.noLogin && session.user.stage === 'identidade' && !seenIntro;
 
   return (
     <Routes>
-      <Route path="/bem-vindo" element={<Intro signedIn={!!session} />} />
-      <Route path="/entrar" element={session ? <Navigate to="/" replace /> : <Auth />} />
+      <Route path="/bem-vindo" element={<Intro signedIn={!!session || introMeanwhile} />} />
+      <Route path="/entrar" element={session || introMeanwhile ? <Navigate to="/" replace /> : <Auth />} />
       <Route
         path="*"
         element={
-          session ? (
+          introMeanwhile ? (
+            <Navigate to="/bem-vindo" replace />
+          ) : session ? (
             startAtIntro ? (
               <Navigate to="/bem-vindo" replace />
             ) : (
