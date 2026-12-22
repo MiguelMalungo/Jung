@@ -72,7 +72,7 @@ function ProfileSection() {
           <span>Nome</span>
           <input type="text" maxLength={60} required value={name} onChange={(e) => setName(e.target.value)} />
         </label>
-        <Choice legend="Como te identificas?" options={GENDERS} value={gender} onChange={setGender} />
+        <Choice legend="És homem ou mulher?" options={GENDERS} value={gender} onChange={setGender} />
         <Choice legend="Por quem sentes atração?" options={ATTRACTIONS} value={attractedTo} onChange={setAttractedTo} />
         {save.isError ? <Erro>{errorText(save.error)}</Erro> : null}
         {changed ? (

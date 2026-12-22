@@ -231,6 +231,10 @@ const MIGRATIONS: string[] = [
   ALTER TABLE couple_sessions ADD COLUMN seen_a_at TEXT;
   ALTER TABLE couple_sessions ADD COLUMN seen_b_at TEXT;
   `,
+  // 3: "man or woman" has two answers. One saved as anything else is cleared, and the app asks again.
+  `
+  UPDATE users SET gender = NULL WHERE gender NOT IN ('homem', 'mulher');
+  `,
 ];
 
 export function migrate(): void {

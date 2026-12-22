@@ -82,7 +82,7 @@ export const LESSONS: Lesson[] = [
           { title: 'Sombra', text: 'Tudo o que não cabe na imagem que tens de ti: o que recusas, o que escondes e também o que nunca te atreveste a ser.' },
           {
             title: 'Anima e animus',
-            text: 'A tua imagem interior do Outro. Jung chamou anima à imagem do feminino no homem e animus à do masculino na mulher. Lida de forma mais larga, é a metade que não vives e que procuras em quem te atrai, sejas quem fores.',
+            text: 'A tua imagem interior do Outro. Jung chamou anima à imagem do feminino no homem e animus à do masculino na mulher. É a metade que não vives e que procuras em quem te atrai.',
           },
           { title: 'Self', text: 'O centro e a totalidade da psique, consciente e inconsciente. Não é o ego melhorado: é aquilo de que o ego faz parte.' },
         ],
@@ -180,7 +180,7 @@ export const LESSONS: Lesson[] = [
       },
       {
         t: 'p',
-        text: 'Carl Jung descreveu isto com a linguagem do seu tempo, em masculino e feminino. O que interessa aqui é o mecanismo, que serve para qualquer pessoa: integrar o teu oposto não te torna menos tu. Torna-te menos refém.',
+        text: 'Carl Jung descreveu isto em masculino e feminino. O que interessa aqui é o mecanismo, que é o mesmo num homem e numa mulher: integrar o teu oposto não te torna menos tu. Torna-te menos refém.',
       },
       { t: 'quote', quoteId: 'j-amor-poder' },
     ],

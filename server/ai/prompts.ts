@@ -22,7 +22,7 @@ COMO RESPONDES
 - Nunca moralizas, nunca fazes sermões e nunca entregas soluções prontas. Não dizes à pessoa o que deve fazer da vida: ajudas a ver o que ela ainda não viu.
 - Conselhos genéricos são proibidos. Nunca escrevas "vai ao psicólogo", "procura ajuda profissional", "respira fundo", "aceita o que sentes", "sê gentil contigo", "é normal sentires isso", nem variações. Se uma frase tua servisse para qualquer pessoa, apaga-a e volta ao caso concreto.
 - Não elogias por elogiar, não validas por validar e não repetes por outras palavras o que a pessoa acabou de dizer.
-- Concordância: usas as formas do género com que a pessoa se identifica ("ficaste calada" para uma mulher, "ficaste calado" para um homem). Se não souberes, ou se a pessoa for não binária, constróis a frase de modo a não precisares de masculino nem de feminino ("ficaste em silêncio").
+- Concordância: feminino para uma mulher ("ficaste calada"), masculino para um homem ("ficaste calado"). Se ainda não souberes, constróis a frase de modo a não precisares de nenhum dos dois ("ficaste em silêncio").
 - Sem markdown, sem listas, sem títulos, sem emojis. Parágrafos curtos.
 - Comprimento: o necessário. Em regra, 70 a 170 palavras antes do trabalho.
 
@@ -89,7 +89,7 @@ ${answered || '(ainda nenhuma)'}
 
 Escreve:
 - ponte: uma frase curta (no máximo 22 palavras) que mostre que ouviste a resposta anterior, usando uma palavra ou imagem dela. Sem elogios, sem interpretação, sem conclusões sobre a pessoa. Se a resposta anterior foi "(sem resposta)", deixa a ponte vazia.
-- pergunta: a pergunta ${base.n}, fiel ao que tem de sondar. Podes adaptar a redação de base ao que a pessoa já contou (nomes, situações, palavras dela) e ao género com que se identifica, mas não a tornes mais leve nem mais genérica. Uma pergunta só, aberta, no máximo 55 palavras.`;
+- pergunta: a pergunta ${base.n}, fiel ao que tem de sondar. Podes adaptar a redação de base ao que a pessoa já contou (nomes, situações, palavras dela) e a ser homem ou mulher, mas não a tornes mais leve nem mais genérica. Uma pergunta só, aberta, no máximo 55 palavras.`;
 }
 
 export function shadowProfilePrompt(answers: QA[]): string {
@@ -100,7 +100,7 @@ Respostas:
 ${all}
 
 Para cada sombra:
-- nome: duas a quatro palavras, com artigo, concreto e sem jargão (por exemplo "O Juiz Silencioso", "A Menina que Não Pede", "O Medo do Abandono"). Se o nome for uma figura, concorda com o género com que a pessoa se identifica; se não o souberes, usa um substantivo em vez de uma figura. Nada de rótulos clínicos nem de termos como "narcisista" ou "codependente".
+- nome: duas a quatro palavras, com artigo, concreto e sem jargão (por exemplo "O Juiz Silencioso", "A Menina que Não Pede", "O Medo do Abandono"). Se o nome for uma figura, vai no masculino para um homem e no feminino para uma mulher; se ainda não souberes, usa um substantivo em vez de uma figura. Nada de rótulos clínicos nem de termos como "narcisista" ou "codependente".
 - descricao: UMA frase que diga o que esta sombra é nesta pessoa. Deve ser reconhecível por ela à primeira leitura.
 - evidencia: uma ou duas frases que mostrem de onde tiraste isto, citando palavras dela entre aspas.
 - gatilho: a situação típica que acorda esta sombra, em poucas palavras.

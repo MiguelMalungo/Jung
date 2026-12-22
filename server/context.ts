@@ -7,21 +7,20 @@ import { hasPlan } from './auth';
 import { currentShadows, db, type UserRow } from './db';
 
 const GENDER_PT: Record<string, string> = {
-  homem: 'identifica-se como homem',
-  mulher: 'identifica-se como mulher',
-  nao_binario: 'identifica-se como pessoa não binária',
+  homem: 'é homem',
+  mulher: 'é mulher',
 };
 
 const ATTRACTED_PT: Record<string, string> = {
   mulheres: 'sente atração por mulheres',
   homens: 'sente atração por homens',
-  todos: 'sente atração por pessoas de vários géneros',
+  todos: 'sente atração por homens e mulheres',
 };
 
 function figureFor(gender: string | null): string {
   if (gender === 'homem') return 'Na linguagem clássica de Carl Jung, a sua imagem interior do Outro é a anima.';
   if (gender === 'mulher') return 'Na linguagem clássica de Carl Jung, a sua imagem interior do Outro é o animus.';
-  return 'Fala da imagem interior do Outro (anima ou animus) sem presumir o género de ninguém.';
+  return 'Ainda não disse se é homem ou mulher: fala da imagem interior do Outro (anima ou animus) sem presumir.';
 }
 
 export function chartOf(userId: string): Chart | null {

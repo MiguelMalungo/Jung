@@ -2,7 +2,7 @@
 import type { MandalaInput } from './art/mandala';
 import type { Chart, DayTone } from './astro/types';
 
-export type Gender = 'homem' | 'mulher' | 'nao_binario' | 'nd';
+export type Gender = 'homem' | 'mulher';
 export type AttractedTo = 'mulheres' | 'homens' | 'todos' | 'nd';
 
 /** Where the person is in the first-run flow. */

@@ -118,7 +118,7 @@ account.patch('/me', requireUser, async (c) => {
     c,
     z.object({
       name: z.string().max(80).optional(),
-      gender: z.enum(['homem', 'mulher', 'nao_binario', 'nd']).optional(),
+      gender: z.enum(['homem', 'mulher']).optional(),
       attractedTo: z.enum(['mulheres', 'homens', 'todos', 'nd']).optional(),
       tz: z.string().max(80).optional(),
       ritualTime: z

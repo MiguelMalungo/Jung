@@ -33,8 +33,9 @@ function Splash({ message }: { message?: string }) {
 }
 
 function Signed({ session }: { session: MeResponse }) {
-  const stage = session.user.stage;
-  if (stage === 'identidade') {
+  const { stage, gender } = session.user;
+  // Asked before anything else, and asked again of someone whose earlier answer is no longer one of the options.
+  if (stage === 'identidade' || !gender) {
     return (
       <Routes>
         <Route path="/identidade" element={<Identity />} />

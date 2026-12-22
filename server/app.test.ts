@@ -155,6 +155,21 @@ describe('Jung, from the first screen to Couple Mode', () => {
     expect(res.status).toBe(403);
   });
 
+  it('asks whether the person is a man or a woman, and takes no other answer', async () => {
+    const p = new Person();
+    // From an address of its own, so as not to use up the sign-ups the other people here need.
+    const signup = await p.call('POST', '/api/auth/signup', { email: 'resposta@example.com', password: 'uma-senha-de-teste', adult: true, consent: true }, { 'x-forwarded-for': '192.0.2.7' });
+    expect(signup.status).toBe(201);
+    for (const gender of ['nao_binario', 'nd', 'outro', '']) {
+      expect((await p.call('PATCH', '/api/me', { name: 'Resposta', gender, attractedTo: 'mulheres' })).status, gender || 'vazio').toBe(400);
+    }
+    // Without that answer nobody moves on.
+    const waiting = await p.json<MeResponse>('PATCH', '/api/me', { name: 'Resposta', attractedTo: 'mulheres' });
+    expect(waiting.user).toMatchObject({ gender: null, stage: 'identidade' });
+    const answered = await p.json<MeResponse>('PATCH', '/api/me', { gender: 'mulher' });
+    expect(answered.user).toMatchObject({ gender: 'mulher', stage: 'nascimento' });
+  });
+
   it('takes a person from sign-up to exactly five named shadows', async () => {
     anaShadows = await onboard(ana, 'ana@example.com', 'Ana Teste');
     expect(anaShadows.current).toHaveLength(5);

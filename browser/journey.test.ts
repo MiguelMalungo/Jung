@@ -90,7 +90,7 @@ describe('Jung running without a server', () => {
   });
 
   it('takes a person from their name to exactly five named shadows, with a birth chart', async () => {
-    const named = await json<MeResponse>('PATCH', '/me', { name: 'Alex', gender: 'nd', attractedTo: 'nd', tz: 'Europe/Lisbon' });
+    const named = await json<MeResponse>('PATCH', '/me', { name: 'Alex', gender: 'homem', attractedTo: 'mulheres', tz: 'Europe/Lisbon' });
     expect(named.user.stage).toBe('nascimento');
 
     const [lisboa] = await json<{ label: string; lat: number; lon: number; tz: string }[]>('GET', `/geo/cities?q=${encodeURIComponent('lisb')}`);

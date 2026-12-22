@@ -43,7 +43,7 @@ describe('the quote library', () => {
     expect(jungQuotesFor('mulher').length).toBeGreaterThanOrEqual(45);
   });
 
-  it('keeps the quotes about men for people who identify as men', () => {
+  it('keeps the quotes about men for men', () => {
     const forWomen = jungQuotesFor('mulher');
     const forMen = jungQuotesFor('homem');
     expect(forWomen.some((q) => q.audience === 'homem')).toBe(false);
@@ -82,7 +82,7 @@ describe('the lessons', () => {
   });
 
   it('leave no placeholder unfilled, whoever reads them', () => {
-    for (const gender of ['homem', 'mulher', 'nao_binario', null]) {
+    for (const gender of ['homem', 'mulher', null]) {
       for (const lesson of LESSONS) {
         const texts = [lesson.title, lesson.summary, lesson.work];
         for (const block of lesson.blocks) {

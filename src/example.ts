@@ -2,7 +2,7 @@
 // answers first. Only offered where the app opens without an account and the AI is on
 // hold, so it costs nothing and touches nobody's real account. It goes through the same
 // steps a person does, with the same requests, and stops where the profile gets built.
-import type { CityHit, MappingState, MeResponse } from '../shared/types';
+import type { AttractedTo, CityHit, Gender, MappingState, MeResponse } from '../shared/types';
 import { api } from './api';
 
 const ANSWERS = [
@@ -16,9 +16,19 @@ const ANSWERS = [
   'Critico muito a preguiça dos outros, mas adio as minhas próprias decisões há anos.',
 ];
 
-export async function becomeExample(name: string, onStep: (answered: number, total: number) => void): Promise<MeResponse> {
+/** What the person had already filled in on the screen. It counts; the rest is made up. */
+export interface ExampleStart {
+  name: string;
+  gender: Gender | null;
+  attractedTo: AttractedTo | null;
+}
+
+export async function becomeExample(start: ExampleStart, onStep: (answered: number, total: number) => void): Promise<MeResponse> {
   const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-  await api<MeResponse>('/me', { method: 'PATCH', body: { name: name.trim() || 'Alex', gender: 'nd', attractedTo: 'nd', tz } });
+  await api<MeResponse>('/me', {
+    method: 'PATCH',
+    body: { name: start.name.trim() || 'Alex', gender: start.gender ?? 'homem', attractedTo: start.attractedTo ?? 'nd', tz },
+  });
   try {
     const [city] = await api<CityHit[]>(`/geo/cities?q=${encodeURIComponent('Lisboa')}`);
     if (city) {
