@@ -20,7 +20,9 @@ npm install
 npm run dev
 ```
 
-Then open http://localhost:5173. The first command is only needed once.
+Then open http://localhost:5173. The first command is only needed once. If another
+program already uses that address, start the app with `PORT=5174 npm run dev` and open
+http://localhost:5174 instead.
 
 For now, two lines at the top of `.env.local` keep things simple:
 
